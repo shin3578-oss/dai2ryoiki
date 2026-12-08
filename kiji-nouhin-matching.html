@@ -635,36 +635,30 @@
       <img class="art-hero" src="img/thumb_nouhin2.png" alt="" width="1280" height="670">
 
       <div class="art">
-        <nav class="art-toc" aria-label="目次"><div class="art-toc-h">目次</div><ol><li><a href="#midashi-1">1. 材料の請求書を、確かめたうえで払える毎月になる</a></li><li><a href="#midashi-2">2. 今の状況：請求書の中身を、1行ずつ確かめたことはありません</a></li><li><a href="#midashi-3">3. その原因：突き合わせる時間が、どこにも無いだけです</a></li><li><a href="#midashi-4">4. 放っておくとどうなるか</a></li><li><a href="#midashi-5">5. 解決策：読む、1行ずつ消し込む、合計で検算する</a></li></ol></nav><h2 id="midashi-1">1. 材料の請求書を、確かめたうえで払える毎月になる</h2>
-
-        <p>材料屋さんの請求書は、多くの医院で「金額を見て、うなずいて、払う」書類です。うなずく動きだけは、毎月とても正確です。</p>
-        <p>うちでは今、月末の朝に、材料屋さんの請求書と、受付に積まれた紙の納品書を、機械が1行ずつ突き合わせています。私が開くのは、結果の知らせだけです。</p>
-        <p>私は、開業12年目の歯科医師、水島鷹彦です。診療のかたわら、経営の雑用をAIで減らすことに取り組んでいます。人が休んだり、辞めたりすると止まってしまう仕事を、人に頼らなくても回る形にしたいと思っています。材料費の確認は、その中でも、ずっと手つかずだった仕事でした。</p>
-        <h2 id="midashi-2">2. 今の状況：請求書の中身を、1行ずつ確かめたことはありません</h2>
-
+        <p>仕入れ先からの請求書は、多くの職場で「金額を見て、うなずいて、払う」書類です。うなずく動きだけは、毎月とても正確です。</p>
+        <p>うちの職場も、まさにそうでした。この記事は、材料の請求書と納品書を、AIと一緒に作った仕組みに1行ずつ突き合わせさせるようにした話です。仕入れ先から毎月請求書が届く方なら、業種を問わず使えるように書きました。</p>
+        <nav class="art-toc" aria-label="目次"><div class="art-toc-h">目次</div><ol><li><a href="#midashi-1">1. 家計簿で、レシートとカードの明細を見比べるのと同じです</a></li><li><a href="#midashi-2">2. 手作業のころ、中身を1行ずつ確かめたことは一度もなかった</a></li><li><a href="#midashi-3">3. AIと作ってみたら、確かめていない分の食い違いが出てきた</a></li><li><a href="#midashi-4">4. いまは、結果の知らせを開くだけ</a></li></ol></nav><h2 id="midashi-1">1. 家計簿で、レシートとカードの明細を見比べるのと同じです</h2>
+        <p>うちは歯医者さんです。私は開業12年目の歯科医師で、診療のかたわら、経営の雑用をAIで減らすことに取り組んでいます。</p>
+        <p>歯医者さんは、消毒液や治療に使う材料を、業者さんから仕入れています。この記事では、この業者さんを「材料屋さん」と呼びます。</p>
+        <p>品物が届くと、その日に紙の納品書が置いていかれます。請求書は、月の分をまとめて、メールのPDFで届きます。家計簿をつけるときに、お店のレシートと、月末のカードの明細を見比べるのと同じ作業です。</p>
+        <h2 id="midashi-2">2. 手作業のころ、中身を1行ずつ確かめたことは一度もなかった</h2>
         <p>毎月、材料屋さんから請求書が届きます。金額を見て、支払います。</p>
-        <p>中身を1行ずつ確かめたことは、一度もありませんでした。確かめようとすれば、受付に積まれた紙の納品書と、数百行の明細を、突き合わせることになります。</p>
-        <!--afig--><figure class="a-fig"><div class="a-fig-h"><svg class="m-dr" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#F7D4B3"/><path d="M19 21a13 13 0 0 1 26 0v1H19z" fill="#2B2B2B"/><circle cx="27" cy="25" r="1.5" fill="#2B2B2B"/><circle cx="37" cy="25" r="1.5" fill="#2B2B2B"/><path d="M28 30q4 3 8 0" fill="none" stroke="#9C5B3A" stroke-width="1.6" stroke-linecap="round"/><path d="M8 64c0-14 10-24 24-24s24 10 24 24z" fill="#fff" stroke="#C6D0CB"/><path d="M26 41l6 10 6-10z" fill="#9FE8C7"/></svg><span>数字で見る</span></div><svg class="m-fig" viewBox="0 0 340 124" role="img" aria-hidden="true"><rect x="13.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="61.0" y="62" text-anchor="middle" class="sv-big">請求書</text><text x="61.0" y="86" text-anchor="middle" class="sv-l2">メールで届く</text><path d="M108.5 63 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><rect x="122.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="170.0" y="62" text-anchor="middle" class="sv-big">納品書</text><text x="170.0" y="86" text-anchor="middle" class="sv-l2">受付の紙の束</text><path d="M217.5 63 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><rect x="231.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="279.0" y="62" text-anchor="middle" class="sv-big">1行ずつ</text><text x="279.0" y="86" text-anchor="middle" class="sv-l2" style="font-size:10.2px">月末に突き合わせ</text></svg><figcaption>突き合わせる2つの資料</figcaption></figure><!--/afig-->
-        <h2 id="midashi-3">3. その原因：突き合わせる時間が、どこにも無いだけです</h2>
-
-        <p>請求書は月にまとめて、メールのPDFで届きます。納品書は、品物が届いたその日に、紙で置いていかれます。</p>
-        <p>この2つは、置かれている場所も、届くタイミングも、形も違います。片方はメールの中、片方は受付に積まれた束です。</p>
-        <p>だから、誰も突き合わせません。サボっているわけではありません。突き合わせるための時間が、仕組みの中に最初から入っていないだけです。</p>
-        <h2 id="midashi-4">4. 放っておくとどうなるか</h2>
-
-        <p>確かめていないことは、合っていることとは違います。うちは長いあいだ、その2つを同じものとして扱っていました。</p>
-        <p>実際に機械で突き合わせた8月分では、請求にあるのに納品書が見つからない行が、1件出ました。金額は3,000円です。</p>
-        <p>3,000円なら、気にしない人もいると思います。ただ、これは「その月に、たまたま見つかった額」です。試しに前の月で回したときは、消毒液の単価が40円だけ違う行が出ました。</p>
-        <p>40円のために、毎月数百行を人が見るのは無理です。金額が小さいから見なかったのではなく、見る手段が無いから見ていなかった。そのまま払い続けると、小さな食い違いは、誰にも見つからないまま積もっていきます。</p>
-        <h2 id="midashi-5">5. 解決策：読む、1行ずつ消し込む、合計で検算する</h2>
-
-        <p>やらせていることは、3つだけです。</p>
-        <ul><li>納品書と請求書を、AIに読ませて、文字にする（拾うのは7項目だけ）</li><li>納品書の1行と請求書の1行がぴたりと合ったら、両方を消す。最後に消えずに残った行が、差異</li><li>請求書に印字された合計と、読み取った明細の合計が合うかを、毎回確かめる</li></ul>
-        <p>3つ目がいちばん大事です。AIの読み取りは完璧ではなく、行をまるごと読み落とすことがあります。そのとき、画面には「差異なし」と出てしまうからです。止まりもせず、エラーも出ず、静かに何も見つけない。これが、この仕組みのいちばん悪い壊れ方でした。</p>
+        <p>中身を1行ずつ確かめたことは、一度もありませんでした。確かめようとすると、受付に積まれた紙の納品書と、数百行の明細を見比べることになります。</p>
+        <p>この2つは、置き場所も、届く時期も、形も違います。片方はメールの中で、片方は受付に積まれた紙の束です。だから、誰も見比べていませんでした。サボっていたわけではありません。見比べる時間が、もともと仕事の流れの中に入っていませんでした。</p>
+        <p>確かめていないことと、合っていることは違います。うちは長いあいだ、この2つを同じものとして扱っていました。</p>
+        <h2 id="midashi-3">3. AIと作ってみたら、確かめていない分の食い違いが出てきた</h2>
+        <p>機械に突き合わせさせると、食い違いが出てきました。試しに前の月で回したときは、消毒液の単価が40円だけ違う行がありました。8月分では、請求にあるのに納品書が見つからない行が1件ありました。金額は3,000円です。</p>
+        <p>40円のために、毎月数百行を人が見るのは無理です。金額が小さいから見なかった、というより、見る手段がありませんでした。そのまま払い続けると、小さな食い違いは誰にも見つからずに積もっていきます。</p>
+        <p>機械にやらせていることは、3つだけです。</p>
+        <ul><li>納品書と請求書をAIに読ませて、文字にする（拾うのは7項目だけ）</li><li>納品書の1行と請求書の1行がぴたりと合ったら、両方を消す。最後まで残った行が食い違い</li><li>請求書に印刷された合計と、読み取った明細の合計が合うかを、毎回確かめる</li></ul>
+        <p>いちばん大事なのは3つ目です。AIの読み取りは完璧ではなく、行をまるごと読み落とすことがあります。そのとき、画面には「差異なし」と出てしまいます。止まりもせず、エラーも出ずに、静かに何も見つけない。これが、この仕組みのいちばん悪い壊れ方でした。</p>
+        <figure class="a-fig"><div class="a-fig-h"><svg class="m-dr" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#F7D4B3"/><path d="M19 21a13 13 0 0 1 26 0v1H19z" fill="#2B2B2B"/><circle cx="27" cy="25" r="1.5" fill="#2B2B2B"/><circle cx="37" cy="25" r="1.5" fill="#2B2B2B"/><path d="M28 30q4 3 8 0" fill="none" stroke="#9C5B3A" stroke-width="1.6" stroke-linecap="round"/><path d="M8 64c0-14 10-24 24-24s24 10 24 24z" fill="#fff" stroke="#C6D0CB"/><path d="M26 41l6 10 6-10z" fill="#9FE8C7"/></svg><span>数字で見る</span></div><svg class="m-fig" viewBox="0 0 340 124" role="img" aria-hidden="true"><rect x="13.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="61.0" y="62" text-anchor="middle" class="sv-big">請求書</text><text x="61.0" y="86" text-anchor="middle" class="sv-l2">メールで届く</text><path d="M108.5 63 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><rect x="122.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="170.0" y="62" text-anchor="middle" class="sv-big">納品書</text><text x="170.0" y="86" text-anchor="middle" class="sv-l2">受付の紙の束</text><path d="M217.5 63 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><rect x="231.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="279.0" y="62" text-anchor="middle" class="sv-big">1行ずつ</text><text x="279.0" y="86" text-anchor="middle" class="sv-l2" style="font-size:10.2px">月末に突き合わせ</text></svg><figcaption>突き合わせる2つの資料</figcaption></figure>
+        <h2 id="midashi-4">4. いまは、結果の知らせを開くだけ</h2>
+        <p>いまは月末の朝に、機械が材料屋さんの請求書と紙の納品書を、1行ずつ突き合わせています。私が開くのは、結果の知らせだけです。</p>
         <figure><img src="img/zu_nouhin2_a.png" alt="" loading="lazy" width="1280" height="720"></figure>
-        <p>仕組みが回り始めると、受付に積まれた納品書の束の前を、目をそらさずに通れるようになります。</p>
-        <p>この先では、読ませる7項目、消し込みの順番、検算と止める条件、実際にあった失敗5つ、送る差異と送らない差異、届かない請求書の追いかけ方、最新の結果、そして導入について、書いています。その部分は、noteの有料記事（980円）に載せています。</p>
-        
+        <p>この先は、noteの有料記事（980円）に載せています。中身は次のとおりです。</p>
+        <p>・AIに読ませる7項目と、1行ずつ消していく順番<br>・読み落としを見つける確かめ方と、実際にあった失敗5つ<br>・先方に知らせる食い違いと、知らせない食い違いの決め方</p>
+        <p>届かない請求書の追いかけ方と、最新の結果も書きました。</p>
 
         <div class="art-end">
           <a class="btn btn-primary" href="https://note.com/dai2ryoiki/n/ne5210f4cfbe6" target="_blank" rel="noopener">続きを、noteで読む（有料・980円）</a>
