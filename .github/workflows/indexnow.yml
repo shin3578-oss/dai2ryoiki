@@ -1,0 +1,19 @@
+# 【何をする】サイトの地図（sitemap.xml）が変わったら、変わったページを Bing などに知らせる（IndexNow）
+# 【いつ動く】main の sitemap.xml が変わったとき＋手動
+# 【通知先】なし 【費用】0円（公開リポジトリの Actions は無料枠を使わない）
+name: 検索エンジンに新しいページを知らせる
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 公開が済むのを待つ
+        run: sleep 180
+      - run: python3 kensaku/indexnow.py

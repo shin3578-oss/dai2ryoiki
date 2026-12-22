@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>自費の入金もれを、毎月1日の朝に自動で洗い出している｜第2領域</title>
-<meta name="description" content="毎月1日の朝、レセコンの月計表から自費の請求と入金の差を自動で洗い出している。現役の歯科医院長が、909,370円の入金もれから作った見張りの仕組みを書いた話。全文はnoteの有料記事。">
+<title>歯科の自費の未収金を毎月自動で見つける｜請求と入金の突き合わせ｜第2領域</title>
+<meta name="description" content="自費の未収は、レセコンの画面に赤く出ません。患者さんごとに請求と入金を比べ、差がある人だけを毎月1日の朝に知らせる仕組みを、歯科医院の院長が作りました。2026年7月分では、1名で909,370円の差が見つかりました。">
 <link rel="canonical" href="https://shin3578-oss.github.io/dai2ryoiki/kiji-jihi-mishu.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="自費の入金もれを、毎月1日の朝に自動で洗い出している｜第2領域">
@@ -617,7 +617,28 @@
       <div class="kicker"><span class="eyebrow">ブログ</span></div>
       <h1 class="h2">自費の入金もれを、<span class="nw">毎月1日の朝に自動で洗い出している</span></h1>
       <p class="art-meta">2026年10月28日 改稿　第2領域</p>
+      <!-- kensaku:by --><p class="art-by">書いた人：<a href="untei.html">水島鷹彦</a>（筆名。開業12年目の歯科医院長）</p><!-- /kensaku:by -->
       <img class="art-hero" src="img/thumb_jihi2.png" alt="" width="1280" height="670">
+      <!-- kensaku:yoten --><style>
+  .art-by{margin-top:.35rem;font-size:.9rem;color:var(--ink-3);}
+  .art-by a{color:inherit;}
+  .yoten{max-width:40em;margin:2rem auto 0;padding:1.3rem 1.5rem 1.5rem;border:1px solid var(--line);border-left:4px solid var(--green-2);border-radius:0 12px 12px 0;background:var(--surface);}
+  .yoten-h{font-size:.95rem;font-weight:700;color:var(--ink);}
+  .yoten dl{margin:.6rem 0 0;}
+  .yoten dt{margin-top:.8rem;font-size:.82rem;font-weight:700;color:var(--green-2);}
+  .yoten dd{margin:.15rem 0 0;font-size:1rem;line-height:1.85;color:var(--ink-2);}
+  .yoten-n{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.88rem;line-height:1.8;color:var(--ink-3);}
+  .rel{margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--line);}
+  .rel-h{font-size:1.02rem;font-weight:700;color:var(--ink);}
+  .art .rel ul{margin:.7rem 0 0;padding:0;list-style:none;}
+  .art .rel li{margin:0;border-bottom:1px solid var(--line);}
+  .art .rel li a{display:block;padding:.85rem 0;font-size:1rem;line-height:1.7;color:var(--ink);text-decoration:none;}
+  .art .rel li a:hover{color:var(--green-2);text-decoration:underline;}
+  .shindan-an{margin-top:2.4rem;padding:1.5rem;border-radius:12px;background:var(--green-soft);}
+  .shindan-an b{display:block;font-size:1.05rem;color:var(--ink);}
+  .art .shindan-an p{margin-top:.5rem;font-size:.98rem;line-height:1.85;}
+  .shindan-an a.go{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:999px;background:var(--green);color:var(--surface);font-weight:700;text-decoration:none;}
+</style><aside class="yoten" aria-label="記事の要点"><div class="yoten-h">歯科の先生へ、先に要点</div><dl><dt>何を</dt><dd>自費の請求と入金を患者さんごとに突き合わせ、差がある人だけを知らせる</dd><dt>当院の数字</dt><dd>2026年7月分は請求17,068,942円、入金16,159,572円。差の909,370円は1名分</dd><dt>人がすること</dt><dd>毎月1日の朝9時に届く知らせを読み、差がある人を確かめる</dd><dt>気をつけること</dt><dd>見つかるのは記録の差です。入金がまだなのか、記録のつけ忘れなのかは、人が確かめます</dd></dl><p class="yoten-n">作り方の細かいところは、noteの有料記事（980円）に書いています。</p></aside><!-- /kensaku:yoten -->
 
       <div class="art">
         <p>「いつかまとめてやる仕事」のリストには、毎月なぜか同じ仕事が残ります。入金の確かめは、その常連の代表です。</p>
@@ -634,14 +655,14 @@
         <p>そこで、AIと一緒に、請求と入金を機械につき合わせさせる仕組みを作りました。作ってから7月分で試したところ、請求と入金の差が909,370円ありました。</p>
         <p>1人分です。インビザライン（透明なマウスピースで歯並びを直す矯正）の、歯並び全体を直すコースでした。請求の金額は合っていて、入金の記録だけが立っていませんでした。</p>
         <p>7月分の合計は、請求が17,068,942円、入金が16,159,572円でした。その差の909,370円が、1人で出ていました。</p>
-        <figure><img src="img/zu_jihi2_sc.png" alt="" loading="lazy" width="1280" height="720"></figure>
+        <figure><img src="img/zu_jihi2_sc.png" alt="毎月1日に届く未収の知らせの例。自費請求額、自費入金額、未収の合計が並ぶ（患者さんの名前と番号は伏せ字）" loading="lazy" width="1280" height="720"></figure>
         <p>スタッフのミスとは考えていません。見えない形で残る、という未収の性質の問題です。人が目で追うと、「大きい金額だから、たぶん入っているはず」と流してしまいます。909,370円は、そう思って流されやすい金額でした。</p>
         <h2 id="midashi-4">4. いまは、毎月1日の朝に、差がある人だけが届く</h2>
         <p>使うのは、会計用のソフト（歯科では「レセコン」と呼びます）が出せる集計表です。患者さんごとに、自費の請求額と入金額が並んでいます。この表を毎月自動で出して、差がある人だけを知らせます。</p>
         <ul><li>毎月1日の朝8時25分に、会計ソフトから集計表と自費の患者さんの一覧を自動で書き出す</li><li>9時に、請求と入金を患者さんごとに比べて、差がある人を洗い出す</li><li>結果を、院内のチャットに1通だけ投稿する（未収の人、入金が請求を超えた人、合計）</li></ul>
         <figure class="a-fig"><div class="a-fig-h"><svg class="m-dr" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#F7D4B3"/><path d="M19 21a13 13 0 0 1 26 0v1H19z" fill="#2B2B2B"/><circle cx="27" cy="25" r="1.5" fill="#2B2B2B"/><circle cx="37" cy="25" r="1.5" fill="#2B2B2B"/><path d="M28 30q4 3 8 0" fill="none" stroke="#9C5B3A" stroke-width="1.6" stroke-linecap="round"/><path d="M8 64c0-14 10-24 24-24s24 10 24 24z" fill="#fff" stroke="#C6D0CB"/><path d="M26 41l6 10 6-10z" fill="#9FE8C7"/></svg><span>数字で見る</span></div><svg class="m-fig" viewBox="0 0 340 100" role="img" aria-hidden="true"><rect x="70" y="22" width="150.0" height="24" rx="4" fill="var(--green)"/><text x="228.0" y="39.0" class="sv-v">17,068,942</text><text x="62" y="39.0" text-anchor="end" class="sv-l">請求</text><rect x="70" y="62" width="142.0" height="24" rx="4" fill="var(--green-2)"/><text x="220.0" y="79.0" class="sv-v">16,159,572</text><text x="62" y="79.0" text-anchor="end" class="sv-l">入金</text></svg><figcaption>2026年7月分（円）。差の909,370円は、1名で出た数字です</figcaption></figure>
         <p>差がなければ、「未収はありません」の1行が来るだけです。人の手はいりません。私は、帳簿を開いていません。</p>
-        <figure><img src="img/zu_jihi2_a.png" alt="" loading="lazy" width="1280" height="720"></figure>
+        <figure><img src="img/zu_jihi2_a.png" alt="レセコンの月計表を毎月1日に自動で出し、請求と入金を患者さんごとに比べ、差がある人だけをチャットへ送る流れの図" loading="lazy" width="1280" height="720"></figure>
         <figure class="a-fig"><div class="a-fig-h"><svg class="m-dr" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#F7D4B3"/><path d="M19 21a13 13 0 0 1 26 0v1H19z" fill="#2B2B2B"/><circle cx="27" cy="25" r="1.5" fill="#2B2B2B"/><circle cx="37" cy="25" r="1.5" fill="#2B2B2B"/><path d="M28 30q4 3 8 0" fill="none" stroke="#9C5B3A" stroke-width="1.6" stroke-linecap="round"/><path d="M8 64c0-14 10-24 24-24s24 10 24 24z" fill="#fff" stroke="#C6D0CB"/><path d="M26 41l6 10 6-10z" fill="#9FE8C7"/></svg><span>数字で見る</span></div><svg class="m-fig" viewBox="0 0 340 124" role="img" aria-hidden="true"><rect x="13.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="61.0" y="62" text-anchor="middle" class="sv-big">毎月1日</text><text x="61.0" y="86" text-anchor="middle" class="sv-l2">朝に自動で実行</text><path d="M108.5 63 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><rect x="122.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="170.0" y="62" text-anchor="middle" class="sv-big" style="font-size:16.2px">請求−入金</text><text x="170.0" y="86" text-anchor="middle" class="sv-l2">差を出す</text><path d="M217.5 63 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><rect x="231.0" y="24" width="96" height="78" rx="10" fill="var(--green-soft)" stroke="var(--line-strong)"/><text x="279.0" y="62" text-anchor="middle" class="sv-big" style="font-size:16.2px">差があれば</text><text x="279.0" y="86" text-anchor="middle" class="sv-l2">知らせが来る</text></svg><figcaption>毎月の流れ</figcaption></figure>
         <p>この先は、noteの有料記事（980円）に載せています。中身は次のとおりです。</p>
         <p>・会計ソフトの集計表を、毎月自動で出して読む作り方<br>・請求と入金の差の見方と、毎月届く知らせの中身、止まったときの見張り<br>・実際につまずいた2つのことと、その直し方</p>
@@ -649,7 +670,7 @@
 
         <div class="art-end">
           <a class="btn btn-primary" href="https://note.com/dai2ryoiki/n/n2b6a9e4334d5" target="_blank" rel="noopener">続きを、noteで読む（有料・980円）</a>
-          <p style="margin-top:1.6rem;"><a href="index.html#contact" style="text-decoration:underline;">うちの医院でもできるか聞いてみる</a></p>
+          <!-- kensaku:end --><div class="shindan-an"><b>先生の医院なら、どの仕事から減らせるか</b><p>5つの質問に1分ほどで答えると、選んだ仕事に合う当院の実例がその場で並びます。無料です。</p><a class="go" href="index.html#shindan">無料の自動化診断をはじめる</a></div><nav class="rel" aria-label="関連記事"><div class="rel-h">あわせて読む</div><ul><li><a href="kiji-kintai-kyuyo.html">給与の振込データと明細を突き合わせる</a></li><li><a href="kiji-nouhin-matching.html">材料の請求書と納品書を突き合わせる</a></li><li><a href="kiji-nyuryoku-more.html">来院したのに算定がない人を提出前に探す</a></li><li><a href="ichiran.html">院長が自院で試した事務の記録、全部の一覧</a></li></ul></nav><!-- /kensaku:end -->
         </div>
       </div>
     </div>
@@ -658,15 +679,26 @@
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"BlogPosting",
- "headline":"自費の入金もれを、毎月1日の朝に自動で洗い出している",
- "datePublished":"2026-08-24",
- "dateModified":"2026-10-28",
- "inLanguage":"ja",
- "author":{"@type":"Organization","name":"第2領域"},
- "publisher":{"@type":"Organization","name":"第2領域"},
- "description":"毎月1日の朝、レセコンの月計表から自費の請求と入金の差を自動で洗い出している。現役の歯科医院長が、909,370円の入金もれから作った見張りの仕組みを書いた話。全文はnoteの有料記事。"
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "自費の入金もれを、毎月1日の朝に自動で洗い出している",
+ "datePublished": "2026-08-24",
+ "dateModified": "2026-10-28",
+ "inLanguage": "ja",
+ "author": {
+  "@type": "Person",
+  "name": "水島鷹彦",
+  "url": "https://shin3578-oss.github.io/dai2ryoiki/untei.html",
+  "jobTitle": "歯科医院長"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "第2領域"
+ },
+ "description": "自費の未収は、レセコンの画面に赤く出ません。患者さんごとに請求と入金を比べ、差がある人だけを毎月1日の朝に知らせる仕組みを、歯科医院の院長が作りました。2026年7月分では、1名で909,370円の差が見つかりました。",
+ "image": "https://shin3578-oss.github.io/dai2ryoiki/img/thumb_jihi2.png",
+ "url": "https://shin3578-oss.github.io/dai2ryoiki/kiji-jihi-mishu.html",
+ "mainEntityOfPage": "https://shin3578-oss.github.io/dai2ryoiki/kiji-jihi-mishu.html"
 }
 </script>
 

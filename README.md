@@ -26,7 +26,9 @@
 | `untei.html` | 運営者情報 |
 | `privacy.html` | プライバシーポリシー |
 | `img/` | 画像（`og.png` はトップ等のSNS共有用。記事ページは各記事のサムネイルを共有画像に使う） |
-| `robots.txt` / `sitemap.xml` | 検索エンジン向け |
+| `ichiran.html` | 記事を仕事の種類ごとに並べた一覧（`kensaku/` から自動で作る） |
+| `kensaku/` | 検索向けの題・説明文・要点と、それを入れるプログラム |
+| `robots.txt` / `sitemap.xml` / `feed.xml` | 検索エンジン向け |
 
 ## 直し方
 
@@ -45,6 +47,14 @@ Desktop\AI\_work6-07-19_ChairsideHP  chairside.html    ← 本体（ここを�
 ```
 
 直したら `python build_site.py` → `site\` の中身をこのリポジトリへ。
+
+**記事を足したとき・作り直したときは、公開の前に必ず `python kensaku/apply.py` を動かす。**
+検索に出る題と説明文、要点の枠、関連記事、無料診断への案内、一覧ページ（`ichiran.html`）、
+`sitemap.xml`、`feed.xml` をまとめて入れる。`build_site.py` は、これらを知らないので消してしまう。
+新しい記事は、先に `kensaku/articles.py` へ1本ぶん足す。
+
+公開したら、Search Console の「URL検査」で新しい記事のアドレスを入れ、「インデックス登録をリクエスト」を1回押す。
+github.io のサイトはサイトマップを読んでもらえないことが多く、押さないと Google に見つけてもらえない（2026-12-22 に確認）。
 
 ## 補足
 
