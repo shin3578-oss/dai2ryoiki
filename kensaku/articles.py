@@ -10,6 +10,7 @@
   hub   … 一覧ページに出す数字（書かなければ「当院の数字」を使う）
   rel   … 続けて読んでほしい記事3本
   group … 一覧ページでの置き場所
+  mihon … さわれる見本（mihon.html）への入口を記事に出すとき True
 """
 
 GROUPS = [
@@ -123,6 +124,7 @@ ARTICLES = {
         ],
         "alt": {"zu_nouhin2_a.png": "紙の納品書と請求書のPDFをAIが読み、合った行を両方消し、残った行だけを差異として出す流れの図"},
         "rel": ["kiji-jihi-mishu", "kiji-kintai-kyuyo", "kiji-calendar"],
+        "mihon": True,
     },
     "kiji-cancel-yosoku": {
         "group": "yoyaku",

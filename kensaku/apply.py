@@ -11,8 +11,9 @@
   3. 記事の終わりに、関連記事3本と無料診断への案内
   4. 検索エンジン向けの情報（書いた人、画像、記事の場所）
   5. 21本の一覧ページ、ブログ一覧の題と入口、sitemap.xml、feed.xml
+  6. さわれる見本（mihon.html）への入口。トップと、材料の請求書の記事（文は kensaku/mihon.py）
 
-build_site.py で作り直すと 1〜4 は消えるので、作り直したあと、公開の前に毎回これを動かす。
+build_site.py で作り直すと 1〜4 と 6 は消えるので、作り直したあと、公開の前に毎回これを動かす。
 新しい記事は kensaku/articles.py に1本ぶん足す。足し忘れた記事は、最後に名前を出して知らせる。
 """
 import argparse
@@ -28,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from articles import ARTICLES, GROUPS  # noqa: E402
+import mihon  # noqa: E402
 
 SITE = "https://shin3578-oss.github.io/dai2ryoiki/"
 NAME = "第2領域"
@@ -105,6 +107,8 @@ def apply_article(slug, a, s):
     dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in a["yoten"])
     box = ("      " + block("yoten", STYLE + '<aside class="yoten" aria-label="記事の要点">'
            '<div class="yoten-h">歯科の先生へ、先に要点</div><dl>' + dl + "</dl><p class=\"yoten-n\">作り方の細かいところは、noteの有料記事（980円）に書いています。</p></aside>") + "\n")
+    if a.get("mihon"):
+        box += "      " + block("mihon", mihon.ARTICLE) + "\n"
     s = one(r'(<img class="art-hero"[^>]*>\n)', lambda m: m[1] + box, s, "見出し画像")
 
     # 図の説明。記事のほうで書いてあるものは、そのまま残す
@@ -115,6 +119,8 @@ def apply_article(slug, a, s):
 
     # 関連記事と無料診断への案内。noteへのボタンのあと、記事の終わり
     rel = "".join(f'<li><a href="{r}.html">{esc(ARTICLES[r]["label"])}</a></li>' for r in a["rel"])
+    if a.get("mihon"):
+        rel = mihon.REL + rel
     end = ("          " + block("end",
            '<div class="shindan-an"><b>先生の医院なら、どの仕事から減らせるか</b>'
            "<p>5つの質問に1分ほどで答えると、選んだ仕事に合う当院の実例がその場で並びます。無料です。</p>"
@@ -179,6 +185,16 @@ def blog_page(s):
     return one(r'(<p class="yl-lead">.*?</p>\n)', lambda m: m[1] + link, s, "ブログの前書き")
 
 
+def top_page(s):
+    """トップに、さわれる見本への入口を入れる。本文のほかの所は変えない"""
+    s = strip_blocks(s)
+    s = one(r'(<nav><a href="#service">[^<]*</a>)', lambda m: m[1] + block("mihonnav", mihon.NAV), s, "トップのメニュー")
+    s = one(r'(\n)([ \t]*<a class="btn btn-ghost" href="#price">)',
+            lambda m: m[1] + "   " + block("mihonhero", mihon.HERO) + "\n" + m[2], s, "トップの「料金を見る」")
+    s = one(r'(<section class="proof">.*?</section>\n)', lambda m: m[1] + block("mihon", mihon.BAND) + "\n", s, "トップの数字3つ")
+    return one(r'(\n)(</body>)', lambda m: m[1] + block("mihonjs", mihon.TOP_JS) + "\n" + m[2], s, "トップの終わり")
+
+
 def read(p):
     raw = p.read_bytes().decode("utf-8")
     return raw.replace("\r\n", "\n"), "\r\n" in raw
@@ -232,8 +248,13 @@ def main():
     s, crlf = read(ROOT / "blog.html")
     put(ROOT / "blog.html", blog_page(s), crlf)
 
+    # さわれる見本。トップの入口と、sitemap の日付（見本のページに書いてある「直した日」）
+    s, crlf = read(ROOT / "index.html")
+    write(ROOT / "index.html", top_page(s), crlf, args.check, changed)
+    last[mihon.PAGE] = ld_of(read(ROOT / mihon.PAGE)[0], "WebPage")[1]["dateModified"]
+
     order = sorted(pages, key=lambda k: pages[k]["date"], reverse=True)
-    names = ["", "blog.html", HUB] + [k + ".html" for k in order] + ["untei.html", "privacy.html"]
+    names = ["", mihon.PAGE, "blog.html", HUB] + [k + ".html" for k in order] + ["untei.html", "privacy.html"]
     L = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for n in names:
         day = last.get(n)

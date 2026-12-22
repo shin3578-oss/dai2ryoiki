@@ -117,12 +117,15 @@ SOURCE = {"(direct)": "直接アクセス（URLを直接開いた）", "google":
 STEPS = [("shindan_view", "診断の欄まで来た"), ("shindan_start", "答えはじめた"),
          ("shindan_result", "結果を見た"), ("soudan_open", "相談欄に書きはじめた"),
          ("contact_submit", "送信した")]
+# さわれる見本（mihon.html）が送っている目印。上から順に進む
+MIHON = [("mihon_run", "見本を動かした"), ("mihon_kekka", "見つかった行を見た"),
+         ("mihon_jibun", "自分で間違いを入れて試した"), ("mihon_go", "見本から診断へ進んだ")]
 
 
-def funnel(tok, rng):
-    """診断から相談までの人数を、入口ごとに返す。{参照元: [5段の人数]}
+def funnel(tok, rng, steps=STEPS):
+    """診断から相談まで（または見本）の人数を、入口ごとに返す。{参照元: [段ごとの人数]}
     自分で試した分（?utm_source=test）は数えない。取れないときは None（レポートは止めない）。"""
-    names = [n for n, _ in STEPS]
+    names = [n for n, _ in steps]
     try:
         res = report(tok, {"dateRanges": rng,
                            "dimensions": [{"name": "sessionSource"}, {"name": "eventName"}],
@@ -160,6 +163,16 @@ def funnel_lines(data):
     elif total[0]:
         L.append("　まだ人数が少ないので、良し悪しは決めません（30人から見ます）")
     return L + [""]
+
+
+def mihon_lines(data):
+    """さわれる見本の人数。だれも動かしていない週は1行だけにする"""
+    if data is None:
+        return ["さわれる見本", "　数字を取れませんでした", ""]
+    total = [sum(v[i] for v in data.values()) for i in range(len(MIHON))]
+    if not any(total):
+        return ["さわれる見本　動かした人はいませんでした", ""]
+    return ["さわれる見本"] + [f"　{label}　{n}人" for (_, label), n in zip(MIHON, total)] + [""]
 
 
 def main():
@@ -214,12 +227,14 @@ def main():
             for n, v in listing(src):
                 L.append(f"　{SOURCE.get(n, n)}　{v}人")
             L.append("")
+        L += mihon_lines(funnel(tok, rng, MIHON))
         L += funnel_lines(funnel(tok, rng))
         if pages.get("rows"):
             L.append("よく見られたページ")
             for n, v in listing(pages, 3):
                 label = {"/dai2ryoiki/": "トップ",
                          "/dai2ryoiki/index.html": "トップ",
+                         "/dai2ryoiki/mihon.html": "さわれる見本",
                          "/dai2ryoiki/untei.html": "運営者情報",
                          "/dai2ryoiki/privacy.html": "プライバシーポリシー"}.get(n, n)
                 L.append(f"　{label}　{v}回")

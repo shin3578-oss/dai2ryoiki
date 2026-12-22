@@ -292,7 +292,7 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
 </style>
 
 <header><div class="bar"><div class="logo">第2領域<small>歯科医院の事務を、AIで自動化</small></div>
-<nav><a href="#service">できること</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="blog.html">ブログ</a><a class="btn btn-sm" href="#shindan">無料の自動化診断</a></nav></div></header>
+<nav><a href="#service">できること</a><!-- kensaku:mihonnav --><a href="mihon.html">動く見本</a><!-- /kensaku:mihonnav --><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="blog.html">ブログ</a><a class="btn btn-sm" href="#shindan">無料の自動化診断</a></nav></div></header>
 
 <main id="top">
 <section class="hero">
@@ -302,6 +302,7 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
   <p class="lead">歯科医院の院長である私が、自分の医院で毎日動かしている仕組みを、先生の医院に合わせてお渡しします。<b>いまお使いのレセコンや予約システムは、そのまま</b>使えます。</p>
   <div class="cta">
    <a class="btn btn-main" href="#shindan">1分でわかる 無料の自動化診断 →</a>
+   <!-- kensaku:mihonhero --><a class="btn btn-ghost" href="mihon.html">動く見本をさわる</a><!-- /kensaku:mihonhero -->
    <a class="btn btn-ghost" href="#price">料金を見る</a>
    <p class="cta-note">5つの質問に答えるだけです。売り込みの電話はしません。</p>
   </div>
@@ -314,6 +315,30 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
  <div><div class="num">月3<span>万円〜</span></div><div class="cap">仕組み5本まで。はじめの構築は10万円〜</div></div>
  <div><div class="num">0<span>円</span></div><div class="cap">いつでも停止できます。違約金はありません</div></div>
 </div></section>
+<!-- kensaku:mihon --><style>
+.mh{max-width:1120px;margin:0 auto 64px;padding:0 20px}
+.mh-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px 48px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px}
+.mh h2{font-size:25px;margin-top:4px}
+.mh p.intro{margin-top:10px}
+.mh .btn{margin-top:18px;background:#fff;color:var(--deep);border:1.5px solid var(--green);padding:12px 24px;font-size:15px}
+.mh-p{background:#fff;border:1px solid #CFD8D3;border-radius:4px;box-shadow:0 6px 20px rgba(22,33,30,.08);padding:12px 14px;font-size:13px;line-height:1.5;color:inherit;text-decoration:none;display:block}
+.mh-p b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.2em;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.mh-p span{display:grid;grid-template-columns:22px minmax(0,1fr) auto;padding:6px 2px;border-top:1px solid #EDF1EF;color:#7D8985}
+.mh-p b+span{border-top:0}
+.mh-p span.x{background:#FFF1E6;color:var(--ink);font-weight:700}
+.mh-p span.x i{color:#9A3B22}
+.mh-p i{font-style:normal;font-weight:700;color:#2E8B6B}
+@media (max-width:820px){.mh{padding:0 16px;margin-bottom:40px}.mh-in{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:18px}.mh h2{font-size:21px}.mh .btn{width:100%;justify-content:center;min-height:50px}}
+</style>
+<section class="mh" aria-label="動く見本"><div class="mh-in">
+ <div>
+  <p class="kicker">登録なしで、すぐ動かせます</p>
+  <h2><span class="nw">請求書の間違いを</span><span class="nw">見つけるところを、</span><span class="nw">その場で試せます。</span></h2>
+  <p class="intro">架空の請求書16行と納品書を、ボタンひとつで照合します。先生が自分で間違いを入れて、見つかるかを確かめることもできます。</p>
+  <a class="btn" href="mihon.html">見本を動かしてみる →</a>
+ </div>
+ <a class="mh-p" href="mihon.html" tabindex="-1" aria-hidden="true"><b>請求書</b><span><i>✓</i>サージカルマスク 白<em style="font-style:normal">4,960</em></span><span class="x"><i>！</i>アルジネート印象材<em style="font-style:normal">11,880</em></span><span><i>✓</i>超硬石こう 3kg<em style="font-style:normal">6,400</em></span><span><i>✓</i>ボンディング材 5ml<em style="font-style:normal">9,800</em></span></a>
+</div></section><!-- /kensaku:mihon -->
 
 <!-- 困りごと -->
 <section id="nayami" class="sec">
@@ -817,5 +842,31 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
 })();
 </script>
 
+<!-- kensaku:mihonjs --><script>
+(function(){
+  var d = document, q = d.getElementById('sd-q'), list = d.getElementById('sd-list');
+  if (!q || !list) return;
+  function find(k){ return d.querySelector('#q1 input[data-keys~="' + k + '"]'); }
+  function link(){
+    var old = d.getElementById('sd-mihon'), on = find('nouhin');
+    if (old) old.parentNode.removeChild(old);
+    if (!on || !on.checked || job === 'nouhin') return;
+    var a = d.createElement('a');
+    a.id = 'sd-mihon'; a.className = 'btn'; a.href = 'mihon.html'; a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = 'margin-top:16px;padding:11px 20px;font-size:14.5px;color:var(--deep);border:1.5px solid var(--green)';
+    a.textContent = '請求書の照合は、見本を動かせます →';
+    list.appendChild(a);
+  }
+  var job = '';
+  try { job = new URLSearchParams(location.search).get('job') || ''; } catch (e) {}
+  q.addEventListener('change', link);
+  q.addEventListener('input', link);
+  var pick = /^[a-z0-9]+$/.test(job) && find(job);
+  if (pick && !pick.checked) {
+    pick.checked = true;
+    pick.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+})();
+</script><!-- /kensaku:mihonjs -->
 </body>
 </html>
