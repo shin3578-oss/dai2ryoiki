@@ -115,6 +115,7 @@ table.bill{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:18px;scroll-margin-top:76px}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:1px 12px}
+.card:focus,.t-res:focus{outline:0}
 .card h3{margin-top:8px;font-size:17px}
 .pair{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .slip{background:#fff;border:1px solid #CFD8D3;border-radius:4px;padding:8px 10px;font-size:12.5px;line-height:1.55;color:var(--ink-2);min-width:0}
@@ -250,7 +251,7 @@ table.bill{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
  <p class="center"><button class="btn btn-line" id="more" type="button">ほかの2社に入れた間違いも見る</button></p>
  <div class="cards two" id="cards2" hidden></div>
 
- <h2 style="margin-top:48px">医院には、こういうメールで届きます。</h2>
+ <h2 style="margin-top:48px">医院に届くメールは、こうです。</h2>
  <div class="mail">
   <div class="mail-h"><span>件名</span><b>【材料の照合】1月分：確かめてほしい行が3件あります</b></div>
   <div class="mail-b">
@@ -339,7 +340,7 @@ table.bill{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
     R('410212', '12/22', 'ニトリルグローブ M 100枚', 10, 980), R('410212', '12/22', 'ニトリルグローブ S 100枚', 5, 980), R('410212', '12/22', 'サージカルマスク 白 50枚', 8, 620),
     R('410245', '12/25', 'アルジネート印象材 1kg', 6, 1850), R('410245', '12/25', '超硬石こう 3kg', 2, 3200),
     R('410301', '1/7', 'コンポジットレジン A2 4g', 2, 4800), R('410301', '1/7', 'コンポジットレジン A3 4g', 1, 4800), R('410301', '1/7', 'ボンディング材 5ml', 1, 9800),
-    R('410333', '1/13', '滅菌バッグ 90mm×230mm', 4, 1480), R('410333', '1/13', '滅菌バッグ 130mm×250mm', 3, 1980), R('410333', '1/13', 'ペーパーポイント 25号', 2, 1250), R('410333', '1/13', 'ペーパーポイント 30号', 2, 1250), R('410333', '1/13', 'ロールワッテ 10mm', 3, 760),
+    R('410333', '1/13', '滅菌バッグ 90×230mm', 4, 1480), R('410333', '1/13', '滅菌バッグ 130×250mm', 3, 1980), R('410333', '1/13', 'ペーパーポイント 25号', 2, 1250), R('410333', '1/13', 'ペーパーポイント 30号', 2, 1250), R('410333', '1/13', 'ロールワッテ 10mm', 3, 760),
     R('410358', '1/19', '研磨ペースト 100g', 3, 1680), R('410358', '1/19', '紙コップ 5オンス 1000個', 1, 4350)
   ];
   var A_BILL = A_NOTES.map(function(r){ return R(r.s, r.d, r.n, r.q, r.p); });
