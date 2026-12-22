@@ -44,6 +44,7 @@ STYLE = """<style>
   .yoten dl{margin:.6rem 0 0;}
   .yoten dt{margin-top:.8rem;font-size:.82rem;font-weight:700;color:var(--green-2);}
   .yoten dd{margin:.15rem 0 0;font-size:1rem;line-height:1.85;color:var(--ink-2);}
+  .yoten-n{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.88rem;line-height:1.8;color:var(--ink-3);}
   .rel{margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--line);}
   .rel-h{font-size:1.02rem;font-weight:700;color:var(--ink);}
   .art .rel ul{margin:.7rem 0 0;padding:0;list-style:none;}
@@ -97,13 +98,13 @@ def apply_article(slug, a, s):
 
     # 書いた人の1行。元の「2026年…　第2領域」の行のすぐ下
     by = (f'      ' + block("by", f'<p class="art-by">書いた人：<a href="untei.html">{AUTHOR}</a>'
-          "（筆名。東京都内で開業して12年目の歯科医院長）</p>") + "\n")
+          "（筆名。開業12年目の歯科医院長）</p>") + "\n")
     s = one(r'(<p class="art-meta">.*?</p>\n)', lambda m: m[1] + by, s, "日付の行")
 
     # 要点の枠。見出し画像のすぐ下
     dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in a["yoten"])
     box = ("      " + block("yoten", STYLE + '<aside class="yoten" aria-label="記事の要点">'
-           '<div class="yoten-h">歯科の先生へ、先に要点</div><dl>' + dl + "</dl></aside>") + "\n")
+           '<div class="yoten-h">歯科の先生へ、先に要点</div><dl>' + dl + "</dl><p class=\"yoten-n\">作り方の細かいところは、noteの有料記事（980円）に書いています。</p></aside>") + "\n")
     s = one(r'(<img class="art-hero"[^>]*>\n)', lambda m: m[1] + box, s, "見出し画像")
 
     # 図の説明。記事のほうで書いてあるものは、そのまま残す
@@ -115,10 +116,10 @@ def apply_article(slug, a, s):
     # 関連記事と無料診断への案内。noteへのボタンのあと、記事の終わり
     rel = "".join(f'<li><a href="{r}.html">{esc(ARTICLES[r]["label"])}</a></li>' for r in a["rel"])
     end = ("          " + block("end",
-           '<div class="shindan-an"><b>うちの医院でもできるか、1分で確かめる</b>'
-           "<p>5つの質問に答えると、先生の医院に合う仕組みがその場で出ます。無料です。</p>"
+           '<div class="shindan-an"><b>先生の医院なら、どの仕事から減らせるか</b>'
+           "<p>5つの質問に1分ほどで答えると、選んだ仕事に合う当院の実例がその場で並びます。無料です。</p>"
            '<a class="go" href="index.html#shindan">無料の自動化診断をはじめる</a></div>'
-           '<nav class="rel" aria-label="関連記事"><div class="rel-h">続けて読まれる先生へ</div><ul>'
+           '<nav class="rel" aria-label="関連記事"><div class="rel-h">あわせて読む</div><ul>'
            + rel + f'<li><a href="{HUB}">院長が自院で試した事務の記録、全部の一覧</a></li></ul></nav>') + "\n")
     s = re.sub(r'[ \t]*<p[^>]*><a href="index\.html#contact"[^>]*>うちの医院でもできるか聞いてみる</a></p>\n', "", s)
     s = one(r'(<div class="art-end">.*?)([ \t]*</div>)', lambda m: m[1] + end + m[2], s, "記事の終わり")
@@ -155,7 +156,7 @@ def hub_page(base, pages, today):
             f'      <div class="kicker"><span class="eyebrow">一覧</span></div>\n'
             f'      <h1 class="h2">{HUB_H1}</h1>\n'
             f'      <p class="art-meta">{d.year}年{d.month}月{d.day}日　{NAME}</p>\n'
-            f'      <p class="art-by">書いた人：<a href="untei.html">{AUTHOR}</a>（筆名。東京都内で開業して12年目の歯科医院長）</p>\n'
+            f'      <p class="art-by">書いた人：<a href="untei.html">{AUTHOR}</a>（筆名。開業12年目の歯科医院長）</p>\n'
             f'      {STYLE}\n      <div class="art">\n{hub_body(ARTICLES, GROUPS, pages)}\n      </div>\n    </div>\n  </section>\n</main>')
     s = one(r'<main id="top">.*?</main>', lambda m: body, s, "本文")
     m, _ = ld_of(s, "BlogPosting")
