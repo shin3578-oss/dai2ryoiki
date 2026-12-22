@@ -64,12 +64,17 @@ def message():
                 + SITE)
 
     t = d["queue"][0]
+    draft = ""
+    if t.get("draft"):
+        draft = (f"\n※この題は{t['draft'][5:].replace('-', '/')}に下書きまで作ってあります"
+                 f"（{t.get('draft_path', '')}）。公開作業だけ残っています。\n")
     body = (f"\n次の題　{t['title']}\n"
             f"　切り口　{t['angle']}\n"
             f"　もとになる自動化　メニュー#{t['menu']}\n"
             f"\nClaude Codeで「第2領域の記事書いて」と言えば、"
             f"本文・図・サムネ・サイト・noteまで作ります。\n"
             f"公開の前に必ず文面をお見せします。題を変えたいときは、その場で言ってください。\n"
+            + draft +
             f"\nネタ帳の残り　{len(d['queue'])}本（出した記事　{len(d['published'])}本）\n\n"
             + SITE)
     return head + gap + body
