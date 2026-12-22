@@ -8,6 +8,7 @@
 """
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -65,6 +66,27 @@ def search_console(tok, days_back_from, days_back_to):
             "words": [(w["keys"][0], int(w["impressions"]), int(w["clicks"]), w["position"])
                       for w in words],
             "from": s_, "to": e_}
+
+
+def indexed(tok):
+    """サイトの地図（sitemap.xml）の全ページについて、Googleに登録されているかを1ページずつ聞く。
+    (登録された数, 全部の数) を返す。無料（1日2,000回まで）。聞けなかったときは None。"""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitemap.xml"),
+                  encoding="utf-8") as f:
+            urls = re.findall(r"<loc>(.*?)</loc>", f.read())
+        ok = 0
+        for u in urls:
+            r = urllib.request.Request(
+                "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                data=json.dumps({"inspectionUrl": u, "siteUrl": SC_SITE}).encode(),
+                headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+            res = json.load(urllib.request.urlopen(r, timeout=60))
+            ok += res["inspectionResult"]["indexStatusResult"].get("verdict") == "PASS"
+        return (ok, len(urls)) if urls else None
+    except Exception as e:
+        print(f"[Googleへの登録の数を取れませんでした：{e}]")
+        return None
 
 
 def one(res, i=0):
@@ -213,6 +235,12 @@ def main():
                 L.append("　拾えている言葉")
                 for w, imp, clk, pos in sc["words"]:
                     L.append(f"　　{w}　{imp}回・{pos:.0f}位")
+
+    idx = indexed(tok)
+    if idx:
+        if sc is None:
+            L.append("── 検索での見え方")
+        L.append(f"　Googleに登録されたページ　{idx[0]}／{idx[1]}ページ")
 
     if L and L[-1] != "":
         L.append("")
