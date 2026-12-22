@@ -11,6 +11,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 PROPERTY = "550291203"          # Dai2Ryoiki Site（GA4）
@@ -75,14 +76,17 @@ def indexed(tok):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitemap.xml"),
                   encoding="utf-8") as f:
             urls = re.findall(r"<loc>(.*?)</loc>", f.read())
-        ok = 0
-        for u in urls:
+
+        def ask(u):
             r = urllib.request.Request(
                 "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
                 data=json.dumps({"inspectionUrl": u, "siteUrl": SC_SITE}).encode(),
                 headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
             res = json.load(urllib.request.urlopen(r, timeout=60))
-            ok += res["inspectionResult"]["indexStatusResult"].get("verdict") == "PASS"
+            return res["inspectionResult"]["indexStatusResult"].get("verdict") == "PASS"
+
+        with ThreadPoolExecutor(8) as ex:      # 1ページに数秒かかるので、8ページずつ同時に聞く
+            ok = sum(ex.map(ask, urls))
         return (ok, len(urls)) if urls else None
     except Exception as e:
         print(f"[Googleへの登録の数を取れませんでした：{e}]")
