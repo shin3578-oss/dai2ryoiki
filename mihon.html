@@ -82,6 +82,7 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.55;color:var(--deep)}
 .notes-h{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
 .notes li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;font-size:11px;line-height:1.45;color:var(--ink-3);transition:border-color .15s,background .15s}
 .notes b{display:block;font-size:12px;color:var(--ink-2);font-weight:700}
+.notes li::after{content:attr(data-n);display:block}
 .notes li.now{border-color:var(--green);background:#E3F5EC}
 .paper{margin-top:12px;background:#fff;border:1px solid #CFD8D3;border-radius:4px;box-shadow:0 8px 28px rgba(22,33,30,.09);padding:16px 14px 14px;scroll-margin-top:70px}
 .paper-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
@@ -335,7 +336,7 @@ table.bill{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
 
   /* ── 架空の書類 ── s=伝票番号 d=日付 n=品名 q=数量 p=単価 */
   var A_NOTES = [
-    R('410212', '12/22', 'ニトリルグローブ M 100枚入', 10, 980), R('410212', '12/22', 'ニトリルグローブ S 100枚入', 5, 980), R('410212', '12/22', 'サージカルマスク 白 50枚入', 8, 620),
+    R('410212', '12/22', 'ニトリルグローブ M 100枚', 10, 980), R('410212', '12/22', 'ニトリルグローブ S 100枚', 5, 980), R('410212', '12/22', 'サージカルマスク 白 50枚', 8, 620),
     R('410245', '12/25', 'アルジネート印象材 1kg', 6, 1850), R('410245', '12/25', '超硬石こう 3kg', 2, 3200),
     R('410301', '1/7', 'コンポジットレジン A2 4g', 2, 4800), R('410301', '1/7', 'コンポジットレジン A3 4g', 1, 4800), R('410301', '1/7', 'ボンディング材 5ml', 1, 9800),
     R('410333', '1/13', '滅菌バッグ 90mm×230mm', 4, 1480), R('410333', '1/13', '滅菌バッグ 130mm×250mm', 3, 1980), R('410333', '1/13', 'ペーパーポイント 25号', 2, 1250), R('410333', '1/13', 'ペーパーポイント 30号', 2, 1250), R('410333', '1/13', 'ロールワッテ 10mm', 3, 760),
@@ -447,7 +448,8 @@ table.bill{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
       $('notes').appendChild(slips[r.s]);
     }
     slips[r.s].n++;
-    slips[r.s].lastChild.textContent = r.d + '　' + slips[r.s].n + '行';
+    slips[r.s].lastChild.textContent = r.d;
+    slips[r.s].setAttribute('data-n', slips[r.s].n + '行');
   });
   A_BILL.forEach(function(r){
     var tr = el('tr');
@@ -539,7 +541,7 @@ table.bill{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
 
   /* ── 先生が間違いを入れる見本 ── 1行に1つまで */
   var T_NOTES = A_NOTES.slice(0, 8);
-  var OTHER = ['ニトリルグローブ L 100枚入', 'ニトリルグローブ SS 100枚入', 'サージカルマスク 青 50枚入', 'アルジネート印象材 500g', '超硬石こう 5kg', 'コンポジットレジン A1 4g', 'コンポジットレジン B3 4g', 'ボンディング材 3ml'];
+  var OTHER = ['ニトリルグローブ L 100枚', 'ニトリルグローブ SS 100枚', 'サージカルマスク 青 50枚', 'アルジネート印象材 500g', '超硬石こう 5kg', 'コンポジットレジン A1 4g', 'コンポジットレジン B3 4g', 'ボンディング材 3ml'];
   var KINDS = [['price', '単価を40円高く'], ['qty', '数量を1つ多く'], ['item', '違う規格に'], ['twice', '同じ行を2回'], ['none', '納品書をなくす']];
   function plan(set){                       // 入れた間違いから、請求書と納品書を作る
     var bill = [], notes = [];
