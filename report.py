@@ -80,6 +80,62 @@ def listing(res, limit=5):
     return out
 
 
+# 参照元（?utm_source=… か、来る前のサイト）を、読んで分かる名前に直す
+SOURCE = {"(direct)": "直接アクセス（URLを直接開いた）", "google": "Google検索",
+          "bing": "Bing検索", "yahoo": "Yahoo!検索",
+          "letter": "院長あての手紙", "x_final": "Xの最終回", "x_pin": "Xの固定ポスト",
+          "t.co": "X", "note.com": "note", "l.threads.com": "Threads",
+          "threads.net": "Threads", "l.instagram.com": "Instagram",
+          "instagram.com": "Instagram"}
+# サイトが送っている目印（index.html の診断のプログラム）。上から順に進む
+STEPS = [("shindan_view", "診断の欄まで来た"), ("shindan_start", "答えはじめた"),
+         ("shindan_result", "結果を見た"), ("soudan_open", "相談欄に書きはじめた"),
+         ("contact_submit", "送信した")]
+
+
+def funnel(tok, rng):
+    """診断から相談までの人数を、入口ごとに返す。{参照元: [5段の人数]}
+    自分で試した分（?utm_source=test）は数えない。取れないときは None（レポートは止めない）。"""
+    names = [n for n, _ in STEPS]
+    try:
+        res = report(tok, {"dateRanges": rng,
+                           "dimensions": [{"name": "sessionSource"}, {"name": "eventName"}],
+                           "metrics": [{"name": "totalUsers"}],
+                           "dimensionFilter": {"filter": {
+                               "fieldName": "eventName", "inListFilter": {"values": names}}},
+                           "limit": 500})
+    except Exception:
+        return None
+    out = {}
+    for row in res.get("rows", []):
+        src, ev = (d["value"] for d in row["dimensionValues"])
+        if src == "test":
+            continue
+        out.setdefault(src, [0] * len(names))[names.index(ev)] += int(row["metricValues"][0]["value"])
+    return out
+
+
+def funnel_lines(data):
+    if data is None:
+        return ["診断から相談まで", "　数字を取れませんでした", ""]
+    total = [sum(v[i] for v in data.values()) for i in range(len(STEPS))]
+    L = ["診断から相談まで"]
+    L += [f"　{label}　{n}人" for (_, label), n in zip(STEPS, total)]
+    if data:
+        L += ["　入口ごと（来た→始めた→結果→相談欄→送信）"]
+        for src, v in sorted(data.items(), key=lambda x: -x[1][0]):
+            L.append(f"　　{SOURCE.get(src, src)}　" + "→".join(map(str, v)))
+    if total[0] >= 30:
+        # いちばん人が減った段を1つだけ知らせる
+        drop = [(total[i] - total[i + 1], i) for i in range(len(STEPS) - 1)]
+        n, i = max(drop)
+        if n > 0:
+            L.append(f"　いちばん減った所　「{STEPS[i][1]}」のあと（{n}人）")
+    elif total[0]:
+        L.append("　まだ人数が少ないので、良し悪しは決めません（30人から見ます）")
+    return L + [""]
+
+
 def main():
     tok = token()
     now = datetime.now(JST)
@@ -130,12 +186,9 @@ def main():
         if src.get("rows"):
             L.append("どこから来たか")
             for n, v in listing(src):
-                label = {"(direct)": "直接アクセス（URLを直接開いた）",
-                         "google": "Google検索",
-                         "bing": "Bing検索",
-                         "yahoo": "Yahoo!検索"}.get(n, n)
-                L.append(f"　{label}　{v}人")
+                L.append(f"　{SOURCE.get(n, n)}　{v}人")
             L.append("")
+        L += funnel_lines(funnel(tok, rng))
         if pages.get("rows"):
             L.append("よく見られたページ")
             for n, v in listing(pages, 3):

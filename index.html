@@ -185,6 +185,29 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
 .ri .fig b{display:inline;font-size:15px}
 .ri .go{padding-top:4px}
 .res-note{margin-top:16px;font-size:13px;color:var(--ink-3)}
+/* 2026-12-22 診断→相談を送りやすくする直し（ここから） */
+.chips.few .chip:nth-child(n+9){display:none}
+.chip-more{margin-top:12px;min-height:44px;padding:8px 4px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.q-n{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+.q-n+.q{margin-top:10px;padding-top:0;border-top:0}
+.sd-go{position:sticky;bottom:12px;z-index:3;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--deep);color:#fff;font-size:14px;box-shadow:0 8px 22px rgba(15,61,46,.32)}
+.sd-go[hidden]{display:none}
+.sd-go a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--mint);color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}
+.sd-pt{margin-top:16px;padding:18px;border-radius:12px;background:#E3F5EC}
+.sd-pt[hidden]{display:none}
+.sd-pt p{font-weight:700;color:var(--deep);line-height:1.7}
+.sd-pt ol{margin:10px 0 0;padding-left:1.4em;font-size:15px}
+.sd-pt li+li{margin-top:6px}
+.sd-pt .sd-pt-k{margin-top:12px;font-size:13.5px;color:var(--green)}
+.sd-more{margin-top:18px}
+.sd-more summary{min-height:44px;display:flex;align-items:center;font-size:14.5px;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.sd-cta{margin-top:22px;text-align:center}
+#sd-res,#sd-form{scroll-margin-top:76px}
+.after{margin:22px 0 0;padding:18px 18px 18px 2.4em;border-radius:12px;background:var(--sand);font-size:14.5px;color:var(--ink-2)}
+.after li+li{margin-top:6px}
+.after b{color:var(--deep)}
+.send a{color:var(--green)}
+/* （ここまで） */
 .form{margin-top:24px;background:#fff;color:var(--ink);border-radius:18px;padding:28px}
 .form h3{font-family:var(--serif);font-size:22px;color:var(--deep);line-height:1.5}
 .form-lead{margin-top:6px;font-size:14.5px;color:var(--ink-2)}
@@ -249,7 +272,7 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
  .chips{gap:8px}
  .chip span{font-size:14px;padding:8px 14px}
  .fg{grid-template-columns:1fr}
- .send .btn-main{width:100%;justify-content:center}
+ .send .btn-main,.sd-cta .btn-main{width:100%;justify-content:center}
  .res-h,.form h3{font-size:19px}
  .foot-in{padding:28px 16px}
 }
@@ -493,7 +516,9 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
      <label class="chip"><input type="checkbox" value="スタッフ面談の記録" data-keys="mendan"><span>スタッフ面談の記録</span></label>
      <label class="chip"><input type="checkbox" value="休みの案内（Googleのお店の欄）" data-keys="calendar"><span>休みの案内（Googleのお店の欄）</span></label>
     </div>
+    <button class="chip-more" id="q1-more" type="button" hidden></button>
    </fieldset></div>
+   <p class="q-n">ここから先は、分かるところだけで大丈夫です。</p>
    <div class="q"><fieldset>
     <legend class="q-t">Q2 スタッフの人数は？</legend>
     <div class="chips">
@@ -522,11 +547,13 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
     <label class="q-t" for="q5">Q5 お使いのレセコン・予約システム<small>任意</small></label>
     <input class="txt" type="text" id="q5" placeholder="例：レセコンは〇〇、予約は△△" autocomplete="off">
    </div>
+   <div class="sd-go" id="sd-go" hidden><span id="sd-go-n"></span><a href="#sd-res">結果を見る ↓</a></div>
   </div>
 
   <div class="res" id="sd-res" aria-live="polite">
    <h3 class="res-h">診断の結果</h3>
    <p class="res-lead" id="sd-lead">Q1で仕事を選ぶと、ここが変わります。まずは代表的な3つです。</p>
+   <div class="sd-pt" id="sd-pt" hidden></div>
    <div id="sd-list">
     <div class="rg"><p class="rg-h">代表的な仕組み</p>
      <a class="ri" href="kiji-recept-check.html"><img src="img/thumb_recept2.png" alt="" loading="lazy" width="1280" height="670"><div><b>レセプトの間違いを、外注の返事を待たずに先に見つけている</b><p class="fig"><b>1,087件</b>（2026年6月分）。外注の指摘は142名、返事まで2日</p><span class="go">記事を読む →</span></div></a>
@@ -535,26 +562,32 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
     </div>
    </div>
    <p class="res-note">どれも、当院で動いている仕組みです。先生の医院のレセコンや予約システムで動かせるかは、ご相談のときにお答えします。</p>
+   <p class="sd-cta"><a class="btn btn-main" href="#sd-form">この結果で相談する（無料） ↓</a></p>
   </div>
 
   <form class="form cf" id="sd-form" method="post" action="https://script.google.com/macros/s/AKfycbwrynraP4mw0Gv3M0wEiwbgjTh1-haMnrrN83Br61c31_6KmaXCWKkuQ1bIY0AApobbBA/exec">
    <h3><span class="nw">この結果をもとに、</span><span class="nw">相談してみませんか。</span></h3>
-   <p class="form-lead">上の答えは、このまま一緒に送られます。書き直さなくて大丈夫です。</p>
+   <p class="form-lead">上の答えは、このまま一緒に送られます。書き直さなくて大丈夫です。必ず書いていただくのは、2つだけです。</p>
    <div class="fg">
-    <label>医院名<span class="rq">必須</span><input class="txt" type="text" name="clinic" required autocomplete="organization" placeholder="〇〇歯科クリニック"></label>
     <label>お名前<span class="rq">必須</span><input class="txt" type="text" name="name" required autocomplete="name" placeholder="山田 太郎"></label>
     <label>メールアドレス<span class="rq">必須</span><input class="txt" type="email" name="email" required autocomplete="email" placeholder="info@example.com"></label>
-    <label>電話番号<span class="op">任意</span><input class="txt" type="tel" name="tel" autocomplete="tel" placeholder="03-0000-0000"></label>
+    <label class="wide">医院名<span class="op">任意（あとからで大丈夫です）</span><input class="txt" type="text" name="clinic" id="sd-clinic" autocomplete="organization" placeholder="〇〇歯科クリニック"></label>
     <label class="wide">ひとこと<span class="op">任意</span><textarea class="txt" id="sd-memo" name="body" rows="3" placeholder="例：月末の自費の集計に、毎月時間がかかっています。"></textarea></label>
    </div>
    <textarea id="sd-body" hidden disabled></textarea>
    <input type="hidden" name="kind" value="歯科">
-   <input type="hidden" name="from" value="自動化診断">
-   <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input type="hidden" name="tel" value="">
+   <input type="hidden" name="from" id="sd-from" value="自動化診断">
+   <input type="text" name="company" id="sd-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
    <div class="send">
-    <button class="btn btn-main" type="submit">この内容で相談する（無料） →</button>
-    <p>現役の院長が直接お返事します（1時間以内が目安。診療中は昼休みまで）。売り込みの電話はしません。</p>
+    <button class="btn btn-main" type="submit" id="sd-send">この内容で相談する（無料） →</button>
+    <p>押すと、Googleの受付画面に切り替わります。お預かりする情報の扱いは<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>にあります。</p>
    </div>
+   <ol class="after">
+    <li><b>メールでお返事します。</b>現役の院長が直接書きます（1時間以内が目安。診療中は昼休みまで）。</li>
+    <li><b>ご希望なら、Zoomで15分。</b>画面を見ながら、動かせるかを一緒に確かめます（無料）。</li>
+    <li><b>合わなければ、そこで終わりです。</b>売り込みの電話はしません。</li>
+   </ol>
   </form>
  </div>
 </section>
@@ -569,6 +602,10 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
 /* 無料の自動化診断。外部ライブラリなし。
    - 選ぶたびに結果（当院で動いている仕組みの記事）を出し直す
    - 送信フォームの body に、Q1〜Q5 の答えと「ひとこと」をまとめて入れる
+   - 進み具合をGA4へ送る（1回の表示で1度ずつ。答えや入力の中身は送らない）
+     shindan_view 診断の欄まで来た → shindan_start 答えはじめた → shindan_result 結果を見た
+     → soudan_open 相談欄に書きはじめた → contact_submit 送信した
+     入口ごとの数は、GA4の「セッションの参照元」（?utm_source=…）で分ける。自分で試すときは ?utm_source=test を付ける
    - JavaScript が動かない環境では、「ひとこと」だけが body として送られる */
 (function(){
   var d = document;
@@ -579,20 +616,45 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
   var list = d.getElementById('sd-list'), lead = d.getElementById('sd-lead');
   var memo = d.getElementById('sd-memo'), body = d.getElementById('sd-body');
   var form = d.getElementById('sd-form'), q5 = d.getElementById('q5');
+  var res = d.getElementById('sd-res'), point = d.getElementById('sd-pt');
+  var go = d.getElementById('sd-go'), goN = d.getElementById('sd-go-n');
+  var clinic = d.getElementById('sd-clinic'), send = d.getElementById('sd-send');
   if (!list || !memo || !body || !form) return;
+
+  var sent = {};
+  function ev(name){
+    if (sent[name]) return;
+    sent[name] = true;
+    if (typeof gtag === 'function') gtag('event', name, { form_name: 'shindan' });
+  }
 
   // JSが動くときは、答えとひとことをまとめた sd-body を body として送る
   memo.removeAttribute('name');
   body.disabled = false;
   body.setAttribute('name', 'body');
 
-  // どこから来たかを本文の最後に添える（?utm_source=… を付けて配った場合）
+  // どこから来たか。受付の「経路」の欄と、本文の最後に入れる
+  // 記事に ?utm_source=… 付きで来て、そこから診断へ進んだ人も、元の入口が分かるようにする
   var route = '';
+  function source(q){
+    var s = q.get('utm_source') || q.get('from') || '', c = q.get('utm_campaign') || '';
+    return s ? s + (c ? ' / ' + c : '') : '';
+  }
   try {
-    var qs = new URLSearchParams(location.search);
-    route = qs.get('utm_source') || qs.get('from') || '';
-    if (!route && d.referrer) route = '参照元 ' + d.referrer.slice(0, 80);
+    route = source(new URLSearchParams(location.search));
+    if (!route && d.referrer) {
+      var ref = new URL(d.referrer);
+      if (ref.host === location.host) {
+        var page = 'サイト内の ' + (ref.pathname.split('/').pop() || 'トップ');
+        var first = source(ref.searchParams);
+        route = first ? first + '（' + page + ' から）' : page;
+      } else {
+        route = '参照元 ' + ref.host + ref.pathname;
+      }
+    }
   } catch (e) {}
+  route = route.slice(0, 160);
+  d.getElementById('sd-from').value = route || '直接';
 
   function el(tag, cls, text){
     var e = d.createElement(tag);
@@ -605,6 +667,8 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
     if (!c) return null;
     var a = el('a', 'ri');
     a.href = c.getAttribute('href');
+    a.target = '_blank';                         // 選んだ答えが消えないよう、記事は別の画面で開く
+    a.rel = 'noopener';
     var img = c.querySelector('img').cloneNode(false);
     var box = el('div');
     box.appendChild(el('b', '', c.querySelector('h3').textContent));
@@ -627,19 +691,60 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
     return Array.prototype.slice.call(d.querySelectorAll('#q1 input:checked'));
   }
 
+  // Q2〜Q5の答えから、相談で最初に答えることを3つ書く
+  function answers(sel, count){
+    point.textContent = '';
+    point.hidden = !sel.length;
+    if (!sel.length) return;
+    var sys = (q5.value || '').trim(), out = picked('q3'), hour = picked('q4'), staff = picked('q2');
+    point.appendChild(el('p', '', '選んだ' + sel.length + 'つの仕事には、当院で動いている仕組みが' + count + '本あります。'));
+    if (staff === '16人以上') point.appendChild(el('p', '', '当院もスタッフ20人台で、近い規模です。'));
+    point.appendChild(el('p', 'sd-pt-k', 'ご相談では、まずこの3つにお答えします'));
+    var ol = el('ol');
+    ol.appendChild(el('li', '', (sys ? '「' + sys.slice(0, 40) + '」' : 'お使いのレセコン・予約システム') + 'で動かせるか。できないときは、できないとお伝えします'));
+    ol.appendChild(el('li', '', out === 'している' ? 'いま外注している分のうち、どこまで仕組みに移せるか'
+      : out === '検討中' ? '外注に出すのと仕組みにするのとで、費用がどう違うか'
+      : 'いま手でやっている分のうち、どこまで仕組みに移せるか'));
+    ol.appendChild(el('li', '', hour === '3〜5時間' || hour === '6時間以上'
+      ? '週' + hour + 'の事務のうち、先生の手から先に離せそうな仕事はどれか'
+      : '選んだ仕事のうち、どれから始めるとよいか'));
+    point.appendChild(ol);
+  }
+
   function render(){
     var sel = jobs();
     list.textContent = '';
+    go.hidden = !sel.length;
+    goN.textContent = sel.length + 'つ選択中';
     if (!sel.length) {
+      answers(sel, 0);
       lead.textContent = 'Q1で仕事を選ぶと、ここが変わります。まずは代表的な3つです。';
       list.appendChild(group('代表的な仕組み', DEF));
     } else {
       lead.textContent = '選んだ仕事ごとに、当院でいま動いている仕組みを並べました。';
-      sel.forEach(function(inp){
-        list.appendChild(group(inp.value, inp.getAttribute('data-keys').split(' ')));
+      // 初めに見せるのは、選んだ仕事3つまで・1本ずつ。残りは「ほか○本を見る」にしまう
+      var rest = [], count = 0, left = 0;
+      sel.forEach(function(inp, i){
+        var keys = inp.getAttribute('data-keys').split(' ').filter(function(k){ return cards[k]; });
+        count += keys.length;
+        var top = i < 3 ? keys.slice(0, 1) : [], under = keys.slice(top.length);
+        if (top.length) list.appendChild(group(inp.value, top));
+        if (under.length) { rest.push([inp.value, under]); left += under.length; }
       });
+      if (left) {
+        var more = el('details', 'sd-more');
+        more.appendChild(el('summary', '', 'ほか' + left + '本を見る'));
+        rest.forEach(function(r){ more.appendChild(group(r[0], r[1])); });
+        list.appendChild(more);
+      }
+      answers(sel, count);
     }
+    seeResult();
   }
+
+  // 「結果を見た」＝Q1を選んだうえで、結果の欄が画面に入った
+  var resIn = false;
+  function seeResult(){ if (resIn && jobs().length) ev('shindan_result'); }
 
   function compose(){
     var sel = jobs().map(function(i){ return i.value; });
@@ -658,11 +763,48 @@ h2{font-family:var(--serif);font-size:30px;line-height:1.5;color:var(--deep);mar
     body.value = lines.join('\n');
   }
 
-  d.getElementById('sd-q').addEventListener('change', function(){ render(); compose(); });
-  q5.addEventListener('input', compose);
-  memo.addEventListener('input', compose);
-  form.addEventListener('submit', function(){
+  // Q1は8つまで見せて、残りはボタンで開く（JavaScriptが動かないときは全部見える）
+  var box = d.querySelector('#q1 .chips'), moreBtn = d.getElementById('q1-more');
+  var hide = box.children.length - 8;
+  if (hide > 0) {
+    box.classList.add('few');
+    moreBtn.textContent = 'ほかの仕事も見る（あと' + hide + 'つ）';
+    moreBtn.hidden = false;
+    moreBtn.addEventListener('click', function(){ box.classList.remove('few'); moreBtn.hidden = true; });
+  }
+
+  // お手紙の「送付不要」は、どの医院か分からないと止められないので、そのときだけ医院名をお願いする
+  function needClinic(){
+    var need = /送付不要/.test(memo.value) && !clinic.value.trim();
+    clinic.setCustomValidity(need ? 'どちらの医院か分かるように、医院名をお書きください。' : '');
+  }
+
+  d.getElementById('sd-q').addEventListener('change', function(){ ev('shindan_start'); render(); compose(); });
+  q5.addEventListener('input', function(){ ev('shindan_start'); render(); compose(); });
+  memo.addEventListener('input', function(){ needClinic(); compose(); });
+  clinic.addEventListener('input', needClinic);
+  form.addEventListener('focusin', function(){ ev('soudan_open'); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){
+      es.forEach(function(x){ if (x.isIntersecting) ev('shindan_view'); });
+    }, { rootMargin: '0px 0px -25% 0px' }).observe(d.getElementById('sd-q'));
+    new IntersectionObserver(function(es){
+      es.forEach(function(x){ resIn = x.isIntersecting; });
+      seeResult();
+    }, { rootMargin: '0px 0px -35% 0px' }).observe(res);
+  }
+
+  // 送ったあと画面が変わるまで数秒かかるので、二度押しを防ぐ。戻ってきたら元に戻す
+  var sendText = send.textContent;
+  window.addEventListener('pageshow', function(){ send.disabled = false; send.textContent = sendText; });
+
+  form.addEventListener('submit', function(e){
     compose();
+    if (!clinic.value.trim()) clinic.value = '（未記入）';
+    // 見えない欄（迷惑送信よけ）に、ブラウザの自動入力が医院名を入れてしまうことがある。人が送ったときは空に戻す
+    if (e.isTrusted) d.getElementById('sd-hp').value = '';
+    setTimeout(function(){ send.disabled = true; send.textContent = '送っています…'; }, 0);
     // 問い合わせの送信をGA4へ「contact_submit」として送る（gtagが無い環境では何もしない）
     if (typeof gtag === 'function') {
       gtag('event', 'contact_submit', { page_location: location.href, form_name: 'shindan' });
