@@ -8,7 +8,7 @@
 PAGE = "mihon.html"
 
 NAV = '<a href="mihon.html">動く見本</a>'
-HERO = '<a class="btn btn-ghost" href="mihon.html">動く見本をさわる</a>'
+HERO = '<a class="btn btn-ghost" href="mihon.html">見本を動かす</a>'
 
 # トップの数字3つのすぐ下
 BAND = """<style>
